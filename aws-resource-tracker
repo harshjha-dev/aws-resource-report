@@ -1,0 +1,37 @@
+#!/bin/bash
+
+###########################################################
+
+# AUTHOR : HARSH JHA
+# DATE : 7/22/2025
+
+# VERSION v1
+
+# This script report the aws resource usage.
+
+###########################################################
+
+set -x
+# AWS S3
+# AWS EC2
+# AWS LAMBDA
+# AWS IAM USER
+
+# list aws s3
+echo "print list of s3 buckets"
+aws s3 ls
+
+# aws list ec2
+echo "print Ec2 Instance Ids:"
+aws ec2 describe-instances --region us-east-1 | jq -r '.Reservations[].Instances[].InstanceId'
+
+# aws lambda
+echo "print list of lambda functions"
+aws lambda list-functions
+
+# aws iam user
+echo "print list of iam users"
+aws iam list-users
+
+
+
